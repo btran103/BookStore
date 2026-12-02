@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Đơn hàng của tôi</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="section-header">
+        <h2>🧾 Lịch sử đơn hàng của tôi</h2>
+        <a th:href="@{/catalog}" class="btn btn-primary btn-sm">+ Mua thêm sách</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(orders)}" class="card" style="text-align:center; padding: 48px;">
+        <p style="color:#64748b; margin-bottom:14px;">Bạn chưa có đơn hàng nào.</p>
+        <a th:href="@{/catalog}" class="btn btn-primary">Bắt đầu mua sắm</a>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(orders)}" class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Mã đơn hàng</th>
+                <th>Thời gian đặt</th>
+                <th>Chi tiết sản phẩm</th>
+                <th>Trạng thái</th>
+                <th>Tổng tiền</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${orders}">
+                <td><code th:text="${#strings.abbreviate(order.id.toString(), 14)}">ID</code></td>
+                <td th:text="${#temporals.format(order.dateCreated, 'dd/MM/yyyy HH:mm')}">02/12/2026</td>
+                <td>
+                    <div th:each="line : ${order.orderLines}" style="margin-bottom:4px;">
+                        <span th:text="${line.productName}">Sách</span>
+                        <span style="color:#64748b;" th:text="' × ' + ${line.quantity.amount}">× 1</span>
+                    </div>
+                </td>
+                <td>
+                    <span class="badge badge-ok" th:text="${order.orderStatus}">COMPLETED</span>
+                </td>
+                <td>
+                    <strong class="price" th:text="${#numbers.formatDecimal(order.total.number, 1, 2)} + ' €'">34.99 €</strong>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

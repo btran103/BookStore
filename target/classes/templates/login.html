@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Đăng nhập</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="card auth-box">
+        <h2 style="margin-bottom: 6px;">Đăng nhập BookStore</h2>
+        <p style="color:#64748b; font-size:0.9rem; margin-bottom:20px;">Xác thực qua Spring Security &amp; Salespoint UserAccountManagement</p>
+
+        <div th:if="${param.error}" class="alert alert-danger">
+            Tên đăng nhập hoặc mật khẩu không chính xác.
+        </div>
+        <div th:if="${param.logout}" class="alert alert-info">
+            Bạn đã đăng xuất thành công.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username">Tên đăng nhập</label>
+                <input id="username" type="text" name="username" class="form-control" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input id="password" type="password" name="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Đăng nhập</button>
+        </form>
+
+        <div class="demo-accounts">
+            <strong>Tài khoản demo có sẵn (DataInitializer):</strong>
+            <ul style="margin: 8px 0 0 18px; line-height: 1.8;">
+                <li>Quản trị viên (<code>ROLE_BOSS</code>): <code>boss</code> / <code>123</code></li>
+                <li>Khách hàng (<code>ROLE_CUSTOMER</code>): <code>anh</code> / <code>123</code> hoặc <code>bao</code> / <code>123</code></li>
+            </ul>
+        </div>
+    </div>
+</div>
+</body>
+</html>

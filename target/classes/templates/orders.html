@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Quản lý đơn hàng & Doanh thu</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="section-header">
+        <h2>📊 Quản lý Đơn hàng &amp; Doanh thu (Salespoint Order + Accountancy)</h2>
+    </div>
+
+    <div class="summary-cards">
+        <div class="summary-card">
+            <div class="s-label">Đơn hàng đã hoàn tất</div>
+            <div class="s-value" th:text="${#lists.size(ordersCompleted)}">0</div>
+        </div>
+        <div class="summary-card">
+            <div class="s-label">Tổng doanh thu (Accountancy)</div>
+            <div class="s-value" th:text="${#numbers.formatDecimal(totalRevenue.number, 1, 2)} + ' €'">0.00 €</div>
+        </div>
+        <div class="summary-card">
+            <div class="s-label">Số bút toán kế toán</div>
+            <div class="s-value" th:text="${#lists.size(accountancyEntries)}">0</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-bottom: 14px;">Danh sách đơn hàng đã hoàn tất</h3>
+        <div th:if="${#lists.isEmpty(ordersCompleted)}" style="color:#64748b; padding: 20px 0;">
+            Chưa có đơn hàng nào được thanh toán.
+        </div>
+        <table th:unless="${#lists.isEmpty(ordersCompleted)}">
+            <thead>
+            <tr>
+                <th>Mã đơn hàng</th>
+                <th>Ngày tạo</th>
+                <th>Sản phẩm</th>
+                <th>Trạng thái</th>
+                <th>Tổng tiền</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${ordersCompleted}">
+                <td><code th:text="${#strings.abbreviate(order.id.toString(), 14)}">ID</code></td>
+                <td th:text="${#temporals.format(order.dateCreated, 'dd/MM/yyyy HH:mm')}">02/12/2026</td>
+                <td>
+                    <div th:each="line : ${order.orderLines}">
+                        <span th:text="${line.productName}">Sách</span>
+                        <span style="color:#64748b;" th:text="' × ' + ${line.quantity.amount}">× 1</span>
+                    </div>
+                </td>
+                <td><span class="badge badge-ok" th:text="${order.orderStatus}">COMPLETED</span></td>
+                <td><strong class="price" th:text="${#numbers.formatDecimal(order.total.number, 1, 2)} + ' €'">0.00 €</strong></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
