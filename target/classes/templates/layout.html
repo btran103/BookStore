@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title layout:title-pattern="$CONTENT_TITLE — BookStore MVP">BookStore MVP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="navbar">
+    <div class="navbar-inner">
+        <a class="brand" th:href="@{/}">
+            <span>📚 BookStore</span>
+            <span class="brand-badge">Salespoint MVP</span>
+        </a>
+        <nav class="nav-links">
+            <a th:href="@{/}">Trang chủ</a>
+            <a th:href="@{/catalog}">Danh mục sách</a>
+            <a th:href="@{/cart}">🛒 Giỏ hàng</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/orders/my}">Đơn hàng của tôi</a>
+            <a sec:authorize="hasRole('BOSS')" th:href="@{/stock}">📦 Quản lý kho</a>
+            <a sec:authorize="hasRole('BOSS')" th:href="@{/orders}">📊 Đơn hàng & Doanh thu</a>
+            <a sec:authorize="hasRole('BOSS')" th:href="@{/customers}">👥 Khách hàng</a>
+
+            <a sec:authorize="!isAuthenticated()" th:href="@{/register}">Đăng ký</a>
+            <a sec:authorize="!isAuthenticated()" th:href="@{/login}" style="background: rgba(255,255,255,0.18);">Đăng nhập</a>
+
+            <span class="nav-user" sec:authorize="isAuthenticated()">
+                👤 <strong sec:authentication="name">user</strong>
+            </span>
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="nav-btn" style="background: rgba(255,255,255,0.16);">Đăng xuất</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+    <div layout:fragment="content"></div>
+</main>
+
+<footer>
+    <strong>BookStore MVP</strong> — Xây dựng trên <strong>Salespoint Framework 11.0.0</strong> &amp; Spring Boot 4.1.1 (Catalog · UniqueInventory · Cart · OrderManagement · UserAccount · Accountancy)
+</footer>
+</body>
+</html>

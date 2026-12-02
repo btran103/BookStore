@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Danh sách khách hàng</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="section-header">
+        <h2>👥 Danh sách Khách hàng đã đăng ký</h2>
+        <span style="color:#64748b;" th:text="'Tổng cộng: ' + ${#lists.size(customerList)} + ' khách hàng'">2 khách hàng</span>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Tài khoản (Username)</th>
+                <th>Họ và tên</th>
+                <th>Địa chỉ</th>
+                <th>Số điện thoại</th>
+                <th>Trạng thái</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${customerList}">
+                <td><strong th:text="${c.userAccount.username}">anh</strong></td>
+                <td th:text="${c.fullName}">Nguyễn Minh Anh</td>
+                <td th:text="${c.address}">Hà Nội</td>
+                <td th:text="${c.phone}">0912345678</td>
+                <td>
+                    <span class="badge badge-ok" th:if="${c.userAccount.enabled}">Đang hoạt động</span>
+                    <span class="badge badge-out" th:unless="${c.userAccount.enabled}">Đã khóa</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

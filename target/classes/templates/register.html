@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Đăng ký tài khoản</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="card auth-box">
+        <h2 style="margin-bottom: 6px;">Đăng ký tài khoản mới</h2>
+        <p style="color:#64748b; font-size:0.9rem; margin-bottom:20px;">Tạo tài khoản khách hàng (Salespoint UserAccount + Customer)</p>
+
+        <form th:action="@{/register}" th:object="${form}" method="post">
+            <div class="form-group">
+                <label for="username">Tên đăng nhập</label>
+                <input id="username" type="text" th:field="*{username}" class="form-control" placeholder="vd: minhvu">
+                <div class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="fullName">Họ và tên</label>
+                <input id="fullName" type="text" th:field="*{fullName}" class="form-control" placeholder="vd: Nguyễn Minh Vũ">
+                <div class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input id="password" type="password" th:field="*{password}" class="form-control" placeholder="Tối thiểu 3 ký tự">
+                <div class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Địa chỉ giao hàng</label>
+                <input id="address" type="text" th:field="*{address}" class="form-control" placeholder="Số nhà, đường, quận/huyện, tỉnh/TP">
+                <div class="field-error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Số điện thoại</label>
+                <input id="phone" type="text" th:field="*{phone}" class="form-control" placeholder="vd: 0912345678">
+                <div class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Đăng ký ngay</button>
+        </form>
+
+        <p style="text-align:center; margin-top:16px; font-size:0.9rem; color:#64748b;">
+            Đã có tài khoản? <a th:href="@{/login}">Đăng nhập tại đây</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

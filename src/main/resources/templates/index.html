@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Trang chủ</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <section class="hero">
+        <div>
+            <h1>Nhà Sách Trực Tuyến BookStore</h1>
+            <p>Phiên bản MVP phát triển dựa trên kiến trúc hướng đối tượng &amp; Salespoint Framework: quản lý danh mục sách, tồn kho tự động, giỏ hàng, thanh toán và báo cáo doanh thu.</p>
+            <div class="hero-actions">
+                <a th:href="@{/catalog}" class="btn btn-white">Khám phá danh mục sách →</a>
+                <a th:href="@{/register}" class="btn btn-accent">Đăng ký tài khoản</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-pill">
+                <span class="num" th:text="${totalBooks}">8</span>
+                <span class="lbl">Đầu sách</span>
+            </div>
+            <div class="stat-pill">
+                <span class="num" th:text="${#lists.size(genres)}">5</span>
+                <span class="lbl">Thể loại</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-header">
+        <h2>Sách nổi bật</h2>
+        <a th:href="@{/catalog}" class="btn btn-outline btn-sm">Xem toàn bộ danh mục →</a>
+    </div>
+
+    <div class="book-grid">
+        <div class="book-card" th:each="book : ${featuredBooks}">
+            <div class="book-cover" th:style="'background:' + ${book.coverColor}">
+                <span class="cover-genre" th:text="${book.genre.displayName}">Thể loại</span>
+                <div class="cover-title" th:text="${book.name}">Tên sách</div>
+            </div>
+            <div class="book-body">
+                <div class="book-author" th:text="'Tác giả: ' + ${book.author}">Tác giả</div>
+                <div style="font-size: 0.82rem; color: #64748b;" th:text="'ISBN: ' + ${book.isbn}">ISBN</div>
+                <div class="book-meta">
+                    <span class="price" th:text="${#numbers.formatDecimal(book.price.number, 1, 2)} + ' €'">34.99 €</span>
+                    <span class="badge badge-ok" th:if="${stockMap[book.id] >= 5}" th:text="'Còn ' + ${stockMap[book.id]}">Còn 10</span>
+                    <span class="badge badge-low" th:if="${stockMap[book.id] > 0 and stockMap[book.id] < 5}" th:text="'Sắp hết (' + ${stockMap[book.id]} + ')'">Sắp hết</span>
+                    <span class="badge badge-out" th:if="${stockMap[book.id] == 0}">Hết hàng</span>
+                </div>
+                <div style="display:flex; gap:8px; margin-top:8px;">
+                    <a th:href="@{/book/{id}(id=${book.id})}" class="btn btn-outline btn-sm" style="flex:1;">Chi tiết</a>
+                    <form th:action="@{/cart}" method="post" style="flex:1;">
+                        <input type="hidden" name="pid" th:value="${book.id}">
+                        <input type="hidden" name="number" value="1">
+                        <button type="submit" class="btn btn-primary btn-sm" style="width:100%;" th:disabled="${stockMap[book.id] == 0}">+ Giỏ hàng</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
